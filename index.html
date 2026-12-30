@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little question</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light}
+html{background:#ffe3ee}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffe3ee;color:#a3245c;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;overflow:hidden;padding:16px}
+main{padding:28px 20px 36px;width:100%;max-width:420px}
+svg{width:200px;max-width:70%;overflow:visible;animation:bob 1.8s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-10px) rotate(4deg)}}
+.ear{transform-origin:65px 70px;animation:twitch 3s infinite}
+.ear.r{transform-origin:135px 70px;animation-delay:1.5s}
+@keyframes twitch{0%,85%,100%{transform:rotate(0)}90%{transform:rotate(-10deg)}95%{transform:rotate(6deg)}}
+.blink{transform-origin:100px 100px;animation:blink 3.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#look{transition:transform .12s}
+.tail{transform-origin:165px 145px;animation:wag .9s ease-in-out infinite alternate}
+@keyframes wag{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.paw{transform-origin:55px 165px}
+.paw.r{transform-origin:145px 165px}
+body.yay .paw{animation:wave .35s ease-in-out infinite alternate}
+body.yay .paw.r{animation-direction:alternate-reverse}
+@keyframes wave{to{transform:translateY(-22px) rotate(20deg)}}
+h1{font-size:1.4rem;font-weight:500;margin:32px 0}
+.row{display:flex;gap:20px;justify-content:center;min-height:52px}
+button{font:bold 1.15rem inherit;font-family:inherit;border:0;border-radius:99px;padding:12px 32px;cursor:pointer}
+#yes{background:#ff4f8b;color:#fff;box-shadow:0 6px 18px #ff4f8b55}
+#no{background:#fff;color:#a3245c;box-shadow:inset 0 0 0 1px #f5b5cd;transition:left .15s,top .15s}
+#note{font-size:.9rem;margin:20px 0 0;opacity:.85}
+body.yay #note{display:none}
+#env{position:fixed;inset:0;z-index:5;width:100%;background:#ffe3ee;border-radius:0;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#a3245c;transition:opacity .5s}
+#no{white-space:nowrap}
+.hopeful{display:none}
+body.hope:not(.yay) .hopeful{display:inline}
+body.hope:not(.yay) #mouth{display:none}
+body.hope:not(.yay) svg{animation:excited .3s ease-in-out infinite alternate}
+@keyframes excited{from{transform:scale(1.12) translateY(0)}to{transform:scale(1.12) translateY(-9px)}}
+body.hope:not(.yay) .tail{animation-duration:.25s}
+body.hope:not(.yay) .blink{animation:none;transform:scale(1.08)}
+.twinkle{animation:twinkle .5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.happy, .hearts{display:none}
+body.yay .sad{display:none}
+body.yay .happy{display:inline}
+body.yay .hearts{display:block}
+body.yay svg{animation:hop .6s infinite alternate}
+@keyframes hop{to{transform:translateY(-14px) rotate(4deg)}}
+.float{position:fixed;bottom:-40px;font-size:28px;animation:up 3s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh)}}
+.soft{z-index:6;opacity:.55;font-size:20px;animation-duration:7s}
+@media (prefers-reduced-motion:reduce){svg,body.yay svg,svg *,body.yay .paw,.float{animation:none!important}.float{display:none}}
+#game{position:fixed;inset:0;z-index:7;background:#ffe3ee;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#game p{margin:28px 16px;font-size:1.2rem}
+#basket,.drop{position:absolute;left:0;top:0;line-height:1;will-change:transform}
+#basket{font-size:60px}
+.drop{font-size:34px}
+#yes{animation:fidget 1.6s ease-in-out infinite,glow 1.6s ease-out infinite}
+#yes:hover,#yes:focus-visible{animation:eager .35s ease-in-out infinite alternate}
+@keyframes fidget{0%,40%,100%{transform:none}48%{transform:translateY(-8px) rotate(-7deg) scale(1.1)}56%{transform:rotate(7deg) scale(1.1)}64%{transform:translateY(-5px) rotate(-5deg) scale(1.08)}72%{transform:rotate(4deg) scale(1.05)}80%{transform:none}}
+@keyframes glow{0%{box-shadow:0 0 0 0 #ff4f8baa}70%,100%{box-shadow:0 0 0 18px #ff4f8b00}}
+@keyframes eager{from{transform:scale(1.15) rotate(-2deg)}to{transform:scale(1.22) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){#yes,#yes:hover,#yes:focus-visible{animation:none}}
+#env .box{position:relative;width:260px;height:170px;margin-top:110px}
+#env .box>*{position:absolute}
+.back,.front{inset:0;border-radius:10px}
+.back{background:#e8749f}
+.front{z-index:3;background:#ffb6cf;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);pointer-events:none}
+.lid{z-index:4;left:0;top:0;width:100%;height:100px;background:#ff99bb;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .5s}
+#env.open .lid{transform:scaleY(-1);z-index:1}
+#letter{z-index:2;left:16px;right:16px;top:14px;height:146px;border-radius:6px;background:#fffdf7;color:#a3245c;padding:14px;display:flex;justify-content:center;align-items:flex-start;touch-action:none}
+#env.open #letter{cursor:grab;animation:peek .7s ease-in-out infinite alternate}
+@keyframes peek{to{margin-top:-9px}}
+#seal{z-index:5;left:100px;top:68px;width:60px;height:60px;padding:0;border-radius:50%;background:#b3124f;color:#ffd6e4;font-size:28px;box-shadow:0 3px 8px #0004,inset 0 0 0 5px #8f0d3f}
+#seal.c1{background:linear-gradient(115deg,#b3124f 47%,#fff 48% 51%,#b3124f 52%)}
+#seal.c2{background:linear-gradient(115deg,#b3124f 47%,#fff 48% 52%,#b3124f 53%),#b3124f;clip-path:polygon(0 0,45% 4%,52% 40%,60% 0,100% 0,100% 100%,55% 96%,48% 62%,40% 100%,0 100%)}
+#env.open #seal{display:none}
+#env{transition:opacity .7s,transform .8s ease-in}
+#env.gone{opacity:0;pointer-events:none}
+#env.gone .box{transform:translateY(60vh);transition:transform .8s ease-in}
+#hint{margin:24px 0 0;font-size:1.1rem}
+main{position:relative;background:repeating-linear-gradient(#fffdf7 0 31px,#f6dbe4 31px 32px);border-radius:8px;box-shadow:0 14px 40px #a3245c33}
+@media (prefers-reduced-motion:reduce){#env.open #letter{animation:none}}
+body.folded>main{visibility:hidden}
+body.folded>main *{animation:none!important}
+main{touch-action:none;transition:transform .7s cubic-bezier(.3,1.7,.4,1)}
+main.held{transition:none;cursor:grabbing}
+main::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--dir,90deg),#a3245c33,#0000 45%,#fff8 60%,#0000);opacity:var(--shade,0);transition:opacity .3s}
+.sheet{position:fixed;z-index:8;transform-origin:0 0;perspective:1400px;perspective-origin:50% 40%;cursor:grab;touch-action:none;filter:drop-shadow(0 10px 18px #a3245c30)}
+.panel{position:absolute;left:0;width:100%;height:100%;transform-style:preserve-3d;transform-origin:top}
+.panel .panel{top:100%}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fffdf7}
+.face main{position:absolute;left:0;margin:0;box-shadow:none}
+.face.rear{transform:rotateX(180deg);background:linear-gradient(#f8e9ee,#fffdf7)}
+.face::after{content:"";position:absolute;inset:0;background:#7a1a45;opacity:var(--s,0);pointer-events:none}
+.sheet *{animation:none!important}
+#unfold{position:fixed;left:0;right:0;bottom:8vh;margin:0;display:none;pointer-events:none}
+body.folded #unfold{display:block}
+#mute{position:fixed;top:10px;right:10px;z-index:20;width:42px;height:42px;padding:0;border-radius:50%;background:#fff;font-size:18px;box-shadow:0 2px 8px #a3245c33}
+</style>
+</head>
+<body>
+<button id="mute" aria-label="Mute music" aria-pressed="false">🎵</button>
+<audio id="song" src="song.mp4" loop preload="auto"></audio>
+<div id="game">
+  <p aria-live="polite">Catch 7 hearts to unlock your letter<br><small id="go">Tap to start 🎵</small><br><b id="score">0 / 7</b></p>
+  <span id="basket">🧺</span>
+</div>
+<div id="env">
+  <div class="box">
+    <div class="back"></div>
+    <button id="letter" aria-label="Pull the letter out" tabindex="-1">for you 💌</button>
+    <div class="front"></div>
+    <div class="lid"></div>
+    <button id="seal" aria-label="Break the seal">♥</button>
+  </div>
+  <p id="hint" aria-live="polite">Tap the seal to break it</p>
+</div>
+<main>
+<svg viewBox="0 0 200 180" role="img" aria-label="A cute kitty">
+  <g fill="#ffd9a8" stroke="#8a2b55" stroke-width="4" stroke-linejoin="round">
+    <g class="tail"><path d="M162 145 Q205 145 195 100 Q212 110 210 135 Q205 168 160 162 Z"/></g>
+    <path class="ear" d="M42 80 L40 18 L88 48 Z"/><path class="ear r" d="M158 80 L160 18 L112 48 Z"/>
+    <ellipse cx="100" cy="105" rx="75" ry="65"/>
+    <ellipse class="paw" cx="62" cy="167" rx="18" ry="12"/><ellipse class="paw r" cx="138" cy="167" rx="18" ry="12"/>
+  </g>
+  <g fill="#ff9ebb"><ellipse cx="55" cy="122" rx="13" ry="8"/><ellipse cx="145" cy="122" rx="13" ry="8"/></g>
+  <g class="sad"><g id="look"><g class="blink"><g fill="#4a1630"><circle cx="72" cy="100" r="10"/><circle cx="128" cy="100" r="10"/></g><g fill="#fff"><circle cx="75" cy="96" r="4"/><circle cx="131" cy="96" r="4"/></g></g></g><path id="mouth" d="M90 130 Q100 137 110 130" fill="none" stroke="#4a1630" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="hopeful"><path d="M86 126 Q100 152 114 126 Z" fill="#d6336c" stroke="#4a1630" stroke-width="4" stroke-linejoin="round"/><g fill="#ff5c93" opacity=".55"><ellipse cx="55" cy="122" rx="17" ry="11"/><ellipse cx="145" cy="122" rx="17" ry="11"/></g><g class="twinkle" fill="#ffc83d"><path d="M12 40 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z"/><path d="M188 30 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4Z"/><path d="M100 0 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z"/></g></g>
+  <g class="happy"><path d="M60 104 Q72 86 84 104 M116 104 Q128 86 140 104" fill="none" stroke="#4a1630" stroke-width="5" stroke-linecap="round"/><path d="M82 124 Q100 156 118 124 Z" fill="#d6336c" stroke="#4a1630" stroke-width="4" stroke-linejoin="round"/></g>
+</svg>
+<h1 id="q" aria-live="polite">Will you go on a date with me?</h1>
+<div class="row" id="row">
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+</div>
+<p id="note">You can totally say no to me for real, this button is just shy 😄</p>
+</main>
+<p id="unfold" aria-live="polite">Pull the paper down to unfold it</p>
+<script>
+const no=document.getElementById('no'),yes=document.getElementById('yes');
+let calm;
+addEventListener('pointermove',e=>{
+  const r=document.querySelector('svg').getBoundingClientRect();
+  const dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,d=Math.hypot(dx,dy)||1;
+  document.getElementById('look').style.transform='translate('+(dx/d*5)+'px,'+(dy/d*4)+'px)';
+});
+// background music: plays song.mp4 from the same folder as this page
+const song=document.getElementById('song'),mute=document.getElementById('mute');
+song.volume=0.4;
+['click','touchend','keydown'].forEach(n=>addEventListener(n,()=>{if(!document.hidden)song.play().catch(()=>{})},true));
+mute.addEventListener('click',()=>{
+  song.muted=!song.muted;mute.textContent=song.muted?'🔇':'🎵';mute.setAttribute('aria-pressed',song.muted);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});
+const game=document.getElementById('game'),basket=document.getElementById('basket');
+let bx=null,got=0,drops=[],last=0,wait=0;
+const move=e=>{bx=e.clientX};
+game.addEventListener('pointermove',move);
+game.addEventListener('pointerdown',move);
+let playing=false;
+function begin(){if(!playing){playing=true;document.getElementById('go').textContent='';}}
+game.addEventListener('click',begin);
+addEventListener('keydown',begin);
+const key=e=>{if(e.key==='ArrowLeft')bx-=40;if(e.key==='ArrowRight')bx+=40};
+addEventListener('keydown',key);
+function tick(now){
+  const dt=Math.min((now-(last||now))/1000,.05);last=now;
+  const W=game.clientWidth,H=game.clientHeight;
+  if(!W){requestAnimationFrame(tick);return}
+  bx=Math.max(30,Math.min(W-30,bx===null?W/2:bx));
+  const by=H-90;
+  basket.style.transform='translate('+(bx-30)+'px,'+by+'px)';
+  if(playing)wait-=dt;
+  if(playing&&wait<=0){
+    wait=.7;
+    const el=document.createElement('span');el.className='drop';el.textContent='💖';
+    game.append(el);
+    // spawn near the middle on wide screens so every heart is reachable in time
+    const span=Math.min(W-60,500);
+    drops.push({el,x:(W-span)/2+Math.random()*span,y:-40});
+  }
+  drops=drops.filter(d=>{
+    d.y+=Math.max(180,H*.3)*dt;
+    d.el.style.transform='translate('+(d.x-17)+'px,'+d.y+'px)';
+    const caught=d.y+30>by&&d.y<by+30&&Math.abs(d.x-bx)<48;
+    if(caught){got++;document.getElementById('score').textContent=Math.min(got,7)+' / 7';}
+    if(caught||d.y>H){d.el.remove();return false}
+    return true;
+  });
+  if(got>=7){removeEventListener('keydown',key);game.remove();return}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+const env=document.getElementById('env');
+const seal=document.getElementById('seal'),letter=document.getElementById('letter'),hint=document.getElementById('hint');
+let cracks=0,pulled=0,start=null,from=0,done=false;
+seal.addEventListener('click',()=>{
+  cracks++;
+  seal.className='c'+cracks;
+  seal.animate([{transform:'rotate(-14deg) scale(1.15)'},{transform:'rotate(12deg)'},{transform:'none'}],250);
+  if(cracks<3){hint.textContent=cracks===1?'Crack! Again...':'One more!';return}
+  seal.disabled=true;env.classList.add('open');letter.tabIndex=0;
+  hint.textContent='Now pull the letter out ↑';
+});
+const paper=document.querySelector('main');
+const ease=t=>1-Math.pow(1-t,3);
+function tween(from,to,ms,step,end){
+  const t0=performance.now();
+  requestAnimationFrame(function f(now){
+    const t=Math.max(0,Math.min(1,(now-t0)/ms));
+    step(from+(to-from)*ease(t));
+    if(t<1)requestAnimationFrame(f);else if(end)end();
+  });
+}
+// 1. pull the letter: it follows the finger and tilts a little
+let tilt=0,flying=false;
+function pull(v){
+  if(done||!env.classList.contains('open'))return;
+  pulled=Math.max(0,v<130?v:130+(v-130)*.3);
+  letter.style.animation='none';
+  letter.style.transform='translateY('+-pulled+'px) rotate('+tilt+'deg)';
+}
+function release(go){
+  if(done)return;
+  if(go||pulled>85){
+    done=true;
+    tween(pulled,190,260,v=>{letter.style.transform='translateY('+-v+'px)'},fly);
+  }else tween(pulled,0,350,v=>{tilt*=.8;pulled=v;letter.style.transform='translateY('+-v+'px) rotate('+tilt+'deg)'});
+}
+letter.addEventListener('pointerdown',e=>{start={x:e.clientX,y:e.clientY};from=pulled;letter.setPointerCapture(e.pointerId)});
+letter.addEventListener('pointermove',e=>{if(!start)return;tilt=Math.max(-6,Math.min(6,(e.clientX-start.x)*.08));pull(from+start.y-e.clientY)});
+letter.addEventListener('pointerup',e=>{if(!start)return;const tap=Math.hypot(e.clientX-start.x,e.clientY-start.y)<6;start=null;release(tap)});
+letter.addEventListener('pointercancel',()=>{start=null;release()});
+letter.addEventListener('click',e=>{if(!e.detail)release(true)});
+
+// 2. a real tri-fold sheet built from copies of the page
+let sheet,panels=[],angle=[178,179],stage=0,moving=false;
+function fold(i,a){
+  angle[i]=a;
+  panels[i+1].style.transform='rotateX('+a+'deg)';
+  panels[i+1].style.setProperty('--s',(Math.sin(a*Math.PI/180)*.22).toFixed(3));
+}
+function fly(){
+  const l=letter.getBoundingClientRect(),r=paper.getBoundingClientRect(),h=r.height/3;
+  document.body.classList.add('folded');
+  sheet=document.createElement('div');sheet.className='sheet';sheet.tabIndex=0;
+  sheet.setAttribute('role','button');sheet.setAttribute('aria-label','Unfold the letter');
+  Object.assign(sheet.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:h+'px'});
+  let parent=sheet;
+  for(let i=0;i<3;i++){
+    const panel=document.createElement('div');panel.className='panel';
+    const front=document.createElement('div');front.className='face';
+    const copy=paper.cloneNode(true);copy.inert=true;copy.setAttribute('aria-hidden','true');
+    Object.assign(copy.style,{top:-h*i+'px',width:r.width+'px',maxWidth:'none',height:r.height+'px'});
+    front.append(copy);
+    const rear=document.createElement('div');rear.className='face rear';
+    panel.append(front,rear);parent.append(panel);panels[i]=panel;parent=panel;
+  }
+  fold(0,178);fold(1,179);
+  document.body.append(sheet);
+  const dx=l.left-r.left,dy=l.top-r.top,sx=l.width/r.width,sy=l.height/h;
+  const at=t=>{const q=1-t;sheet.style.transform='translate('+dx*q+'px,'+(dy*q-Math.sin(t*Math.PI)*40)+'px) rotate('+(-4*Math.sin(t*Math.PI))+'deg) scale('+(sx+(1-sx)*t)+','+(sy+(1-sy)*t)+')'};
+  at(0);letter.style.visibility='hidden';
+  env.classList.add('gone');
+  tween(0,1,800,at,()=>{env.remove();sheet.style.transform=''});
+  bindSheet();
+}
+function settle(open){
+  moving=true;
+  const i=stage,end=open?0:i?179:178;
+  tween(angle[i],end,200+Math.abs(angle[i]-end)*3,a=>fold(i,a),()=>{
+    moving=false;
+    if(!open)return;
+    stage++;
+    if(stage<2){document.getElementById('unfold').textContent='One more fold...';return}
+    sheet.remove();document.body.classList.remove('folded');
+  });
+}
+function bindSheet(){
+  let y=null,moved=0;
+  sheet.addEventListener('pointerdown',e=>{if(moving||!document.getElementById('unfold'))return;y=e.clientY;moved=0;sheet.setPointerCapture(e.pointerId)});
+  sheet.addEventListener('pointermove',e=>{
+    if(y===null)return;
+    const d=e.clientY-y;moved=Math.max(moved,Math.abs(d));
+    const full=stage?179:178,t=Math.max(0,Math.min(1,d/(sheet.offsetHeight*1.5)));
+    fold(stage,full*(1-t));
+  });
+  const up=()=>{if(y===null)return;y=null;settle(moved<6||angle[stage]<125)};
+  sheet.addEventListener('pointerup',up);
+  sheet.addEventListener('pointercancel',up);
+  sheet.addEventListener('keydown',e=>{if(e.key==='Enter'&&!moving)settle(true)});
+}
+// 3. drag either side to bend the open sheet; it springs back on release
+let grab=null;
+paper.addEventListener('pointerdown',e=>{
+  if(document.body.classList.contains('folded')||e.target.closest('button'))return;
+  const r=paper.getBoundingClientRect(),x=e.clientX-r.left;
+  if(x>80&&x<r.width-80)return;
+  grab={x:e.clientX,y:e.clientY,side:x<=80?-1:1,at:(e.clientY-r.top)/r.height-.5};
+  paper.classList.add('held');paper.setPointerCapture(e.pointerId);
+});
+paper.addEventListener('pointermove',e=>{
+  if(!grab)return;
+  const lim=v=>Math.max(-90,Math.min(90,v));
+  const dx=lim(e.clientX-grab.x),dy=lim(e.clientY-grab.y),sd=grab.side;
+  paper.style.transformOrigin=sd<0?'right center':'left center';
+  paper.style.transform='perspective(700px) translate('+dx*.25+'px,'+dy*.15+'px) rotateY('+(-dx*.3)+'deg) rotate('+(sd*dy*.09-dx*grab.at*.08)+'deg) skewY('+(sd*dy*.05)+'deg)';
+  paper.style.setProperty('--dir',sd<0?'90deg':'270deg');
+  paper.style.setProperty('--shade',Math.min(1,Math.hypot(dx,dy)/60));
+});
+const drop=()=>{if(!grab)return;grab=null;paper.classList.remove('held');paper.style.transform='';paper.style.setProperty('--shade',0)};
+paper.addEventListener('pointerup',drop);
+paper.addEventListener('pointercancel',drop);
+const lines=['Oops!','Too slow 😜','Nope, try again','Try Yes 👀','Hehe, missed me','So shy 🙈'];
+let n=0;
+function run(x,y){
+  if(document.getElementById('env')||document.body.classList.contains('folded'))return;
+  if(!run.last||Date.now()-run.last>350){no.textContent=lines[n++%lines.length];run.last=Date.now();}
+  const m=document.getElementById('mouth');
+  m.setAttribute('d','M90 136 Q100 124 110 136');
+  clearTimeout(calm);calm=setTimeout(()=>m.setAttribute('d','M90 130 Q100 137 110 130'),900);
+  if(no.style.position!=='fixed'){
+    const r=no.getBoundingClientRect();
+    const gap=document.createElement('span');gap.style.width=r.width+'px';no.after(gap);
+    document.body.append(no);
+    no.style.position='fixed';no.style.left=r.left+'px';no.style.top=r.top+'px';
+  }
+  const w=no.offsetWidth,h=no.offsetHeight,a=yes.getBoundingClientRect();
+  let l,t,i=0;
+  do{
+    l=10+Math.random()*(innerWidth-w-20);
+    t=10+Math.random()*(innerHeight-h-20);
+  }while(++i<50&&(Math.hypot(l+w/2-x,t+h/2-y)<150||(l<a.right&&l+w>a.left&&t<a.bottom&&t+h>a.top)));
+  no.style.left=l+'px';no.style.top=t+'px';
+}
+addEventListener('pointermove',e=>{
+  if(document.body.classList.contains('yay'))return;
+  const r=no.getBoundingClientRect();
+  if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<90)run(e.clientX,e.clientY);
+});
+['pointerdown','click'].forEach(n=>no.addEventListener(n,e=>{e.preventDefault();run(e.clientX,e.clientY)}));
+no.addEventListener('focus',()=>yes.focus());
+const hope=on=>document.body.classList.toggle('hope',on);
+yes.addEventListener('pointerenter',()=>hope(true));
+yes.addEventListener('pointerleave',()=>hope(false));
+yes.addEventListener('focus',()=>hope(true));
+yes.addEventListener('blur',()=>hope(false));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{
+  if(document.hidden)return;
+  const s=document.createElement('span');s.className='float soft';
+  s.textContent=['🤍','🩷','💕'][Math.floor(Math.random()*3)];
+  s.style.left=Math.random()*95+'vw';
+  document.body.prepend(s);setTimeout(()=>s.remove(),7000);
+},700);
+yes.addEventListener('click',()=>{
+  document.body.classList.add('yay');
+  document.getElementById('q').textContent="Yayyy!! It's a date 🥰";
+  no.remove();yes.remove();
+  for(let i=0;i<30;i++){
+    const s=document.createElement('span');s.className='float';
+    s.textContent=['💖','💕','🌸'][i%3];
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()*2+'s';
+    document.body.append(s);setTimeout(()=>s.remove(),5500);
+  }
+});
+</script>
+</body>
+</html>
